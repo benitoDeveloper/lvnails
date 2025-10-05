@@ -205,3 +205,46 @@ require_once ASTRA_THEME_DIR . 'inc/core/markup/class-astra-markup.php';
 require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-filters.php';
 require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-hooks.php';
 require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-functions.php';
+
+// Display services cards
+function services_shortcode() {
+    $custom_query = array(
+        'post_type'      => 'service',
+        'posts_per_page' => -1
+    );
+
+    $service_arr = new WP_Query($custom_query);
+    $url = "https://cal.com/lvnails/";
+    $output = '';
+    $test = [];
+
+    if ($service_arr->have_posts()) {
+        $output .= '<div class="service-list">'; // wrapper start
+
+        while ($service_arr->have_posts()) {
+            $service_arr->the_post();
+		$path = strtolower(str_replace(" ","-",get_the_title()));
+
+            $output .= '
+		<a id="service-link" href="'. $url . $path .'">
+		  <div class="card service-card">
+                <div class="service-content">
+                    <h3 class="service-title">' . ucwords(get_the_title()) . '</h3>
+                    <div class="service-duration">' . get_field('service_duration') . ' min</div>
+                    <div class="service-price">£ ' . number_format(get_field('service_price'),2) . '</div>
+                </div>
+              </div>
+		</a>';
+		$test[] = get_field('service_price');
+        }
+
+        $output .= '</div>'; // wrapper end
+        wp_reset_postdata();
+    }
+//     return var_dump($test);
+	return $output;
+
+
+}
+add_shortcode('services_cards', 'services_shortcode');
+

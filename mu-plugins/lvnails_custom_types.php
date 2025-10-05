@@ -2,10 +2,10 @@
 
 function lvnails_post_types()
 {
-      register_post_type('services', array(
+      register_post_type('Service', array(
             'show_in_rest' => true,
-            'supports' => array('title', 'editor', 'excerpt'),
-            'capability_type' => 'campus',
+            'supports' => array('title', 'excerpt'),
+            'capability_type' => 'post',
             'map_meta_cap' => true,
             'rewrite' => array(
                   'slug' => 'services'
@@ -13,12 +13,12 @@ function lvnails_post_types()
             'has_archive' => true,
             'public' => true,
             'labels' => array(
-                  'name' => 'Cervices',
+                  'name' => 'Services',
                   'add_new_item' => 'Add new Service',
                   'all_items' => 'All Services',
                   'singular_name' => 'Service'
             ),
-            'menu_icon' => 'dashicons-location-alt'
+            'menu_icon' => 'dashicons-smiley'
 
       ));
 };
